@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaper 3D — скачать игру</title>
+<meta name="description" content="Vaper 3D — 3D-игра про вейпы: вкусы, кланы, друзья, сезонный пропуск. Скачать для Windows.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e07bff;--blue:#2f7bff;--cyan:#4fd8ff;--glass:rgba(255,255,255,.12);--line:rgba(255,255,255,.28);
+--head:'Unbounded','Trebuchet MS',system-ui,sans-serif;--body:'Manrope','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);font-weight:500;color:#fff;line-height:1.6;font-size:17px;min-height:100vh;
+background:radial-gradient(900px 500px at 85% 105%,rgba(255,154,77,.7),transparent 65%),radial-gradient(700px 600px at 5% 0%,rgba(224,123,255,.85),transparent 60%),linear-gradient(135deg,#2a1070 0%,#4a28c4 40%,#1f5fe0 100%);background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.glass{background:var(--glass);border:1.5px solid var(--line);border-radius:28px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(10,0,60,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;background:var(--glass);border:1.5px solid var(--line);font-weight:700;font-size:15px;text-decoration:none}
+a.pill:hover{background:rgba(255,255,255,.22)}
+
+header.top{position:sticky;top:0;z-index:20;background:rgba(30,10,100,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.logo{font-family:var(--head);font-weight:800;font-size:22px;text-decoration:none;background:linear-gradient(90deg,#fff,#d6b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:99px}
+.links a:hover{background:var(--glass)}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:56px 0 50px}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(48px,9vw,100px);line-height:.95;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 30%,#d9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(224,123,255,.55))}
+.lead{margin:22px 0 22px;font-size:20px;max-width:28em;color:#f0e8ff}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:18px;padding:18px 36px;border-radius:99px;color:#fff;background:linear-gradient(90deg,var(--pink),var(--blue));box-shadow:0 12px 36px rgba(47,123,255,.55),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .15s}
+.btn:hover{transform:translateY(-3px)}
+.ver{margin-left:14px;font-size:15px;color:#e4d6ff}
+
+.stage{position:relative;height:430px;padding:20px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+.device{position:relative;width:140px;height:310px;z-index:2;margin-bottom:62px;filter:drop-shadow(0 20px 30px rgba(10,0,60,.5))}
+.puffs{position:absolute;inset:0;pointer-events:none;z-index:3}
+.puff{position:absolute;left:50%;bottom:340px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);transform:translate(-50%,0) scale(.4);opacity:0;animation:rise 3.2s ease-out forwards}
+@keyframes rise{10%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-230px) scale(var(--s))}}
+.hold{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;font:800 16px var(--body);color:#2a1070;background:#fff;border:0;border-radius:99px;padding:14px 30px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;white-space:nowrap;box-shadow:0 8px 24px rgba(10,0,60,.4)}
+.hold.on{background:var(--cyan);color:#06204a}
+.count{position:absolute;top:16px;right:16px;font-size:13px;font-weight:700;background:var(--glass);border:1.5px solid var(--line);border-radius:99px;padding:4px 14px;z-index:4}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 10px;margin-bottom:20px;text-align:center}
+.stats b{display:block;font-family:var(--head);font-size:clamp(22px,3.4vw,32px)}
+.stats span{font-size:14px;color:#eadfff}
+
+section{padding:46px 0 10px}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(26px,4.5vw,42px);line-height:1.1;margin-bottom:12px}
+.sub{color:#eadfff;max-width:34em;margin-bottom:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{padding:30px}
+.card h3{font-family:var(--head);font-weight:500;font-size:19px;margin-bottom:12px}
+.card ul{padding-left:20px}
+.card li{margin:7px 0}
+.card .btn{display:block;text-align:center;margin-top:22px}
+.soon{opacity:.75}
+.soon .btn{background:var(--glass);box-shadow:none;border:1.5px solid var(--line);pointer-events:none}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat .glass{padding:24px;border-radius:26px}
+.feat i{display:block;font-style:normal;font-size:28px;margin-bottom:8px}
+.feat b{display:block;font-family:var(--head);font-weight:500;font-size:17px;margin-bottom:6px}
+.feat p{font-size:15.5px;color:#eadfff}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:24px;display:grid;place-items:center;font-weight:700;color:#eadfff;text-align:center;padding:12px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.log{padding:28px;display:grid;gap:22px}
+.log h3{font-family:var(--head);font-weight:500;font-size:18px;margin-bottom:6px}
+.log .d{font-size:14px;color:#e4d6ff;font-weight:700;margin-left:8px;font-family:var(--body)}
+.log ul{padding-left:20px}
+.log li{margin:4px 0}
+
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px;padding:28px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--blue));font-family:var(--head);font-weight:800;box-shadow:0 6px 18px rgba(47,123,255,.5)}
+
+.faq{display:grid;gap:12px}
+.faq details{padding:0 24px;border-radius:22px}
+.faq summary{cursor:pointer;font-weight:800;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:24px;line-height:1}
+.faq details[open] summary::after{content:'−'}
+.faq p{padding:0 0 18px;color:#eadfff}
+
+.comm{display:flex;flex-wrap:wrap;gap:12px}
+footer{margin-top:56px;padding:30px 0 46px;font-size:14px;color:#e4d6ff;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (max-width:800px){
+.hero,.two,.feat,.shots{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr;gap:14px 0}
+.links{display:none}
+.stage{height:400px}
+.ver{display:block;margin:12px 0 0}
+.hero{padding-top:34px}
+}
+@media (prefers-reduced-motion:reduce){.puff{animation-duration:.01s}.btn{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#">NAR1O</a>
+    <nav class="links" aria-label="Разделы">
+      <a href="#features">Игра</a><a href="#shots">Скриншоты</a><a href="#news">Обновления</a><a href="#faq">Вопросы</a>
+    </nav>
+    <a class="pill" href="#download">Скачать</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Vaper 3D</h1>
+      <p class="lead">3D-игра про вейпы и облака пара: свои вкусы, кланы, друзья и сезонные награды.</p>
+      <div class="tags">
+        <span class="pill">⚡ Быстрая установка</span>
+        <span class="pill">🛡 Без прав администратора</span>
+        <span class="pill">🎮 by Nar1o1337</span>
+      </div>
+      <a class="btn" href="Nar1o-Setup-1.0.0.exe" download>Скачать для Windows</a><span class="ver">Версия 1.0.0 · бесплатно</span>
+    </div>
+    <div class="stage glass" aria-label="Демо: зажми кнопку, чтобы пустить облако">
+      <span class="count" id="cnt">затяжек: 0</span>
+      <svg class="device" viewBox="0 0 150 330" role="img" aria-label="Вейп Vaper">
+        <rect x="52" y="0" width="46" height="70" rx="10" fill="#9fd4ff"/>
+        <rect x="58" y="10" width="34" height="50" rx="8" fill="#dff1ff" opacity=".8"/>
+        <rect x="18" y="62" width="114" height="268" rx="26" fill="#f4f8ff"/>
+        <rect x="84" y="120" width="34" height="58" rx="5" fill="#0e0c2b"/>
+        <text x="101" y="145" text-anchor="middle" fill="#8ee5a8" font-family="monospace" font-size="13" font-weight="700">1000</text>
+        <text x="101" y="166" text-anchor="middle" fill="#ff7a7a" font-family="monospace" font-size="15" font-weight="700">64</text>
+        <text transform="translate(52 250) rotate(-90)" fill="#4a5cd6" font-family="Unbounded,sans-serif" font-size="17" font-weight="700" letter-spacing="2">VAPER</text>
+        <rect x="62" y="318" width="26" height="6" rx="3" fill="#aab6d6"/>
+      </svg>
+      <div class="puffs" id="puffs" aria-hidden="true"></div>
+      <button class="hold" id="hold" type="button">Держи — затяжка</button>
+    </div>
+  </div>
+
+  <div class="glass stats">
+    <div><b>3D</b><span>графика</span></div>
+    <div><b>1.0.0</b><span>версия</span></div>
+    <div><b>&lt; 1 мин</b><span>установка</span></div>
+    <div><b>Бесплатно</b><span>для всех 18+</span></div>
+  </div>
+
+  <main>
+    <section id="download">
+      <h2>Скачать</h2>
+      <p class="sub">Один файл-установщик. Запусти, выбери папку и нажимай «Далее».</p>
+      <div class="two">
+        <div class="glass card">
+          <h3>🪟 Windows</h3>
+          <ul>
+            <li>Файл: Nar1o-Setup-1.0.0.exe</li>
+            <li>Windows 10 или 11, 64-бит</li>
+            <li>Около 300 МБ свободного места</li>
+            <li>Можно без прав администратора</li>
+          </ul>
+          <a class="btn" href="Nar1o-Setup-1.0.0.exe" download>Скачать установщик</a>
+        </div>
+        <div class="glass card soon">
+          <h3>📱 Android и 🌐 браузер</h3>
+          <ul>
+            <li>Версии в разработке</li>
+            <li>Следи за обновлениями ниже</li>
+          </ul>
+          <a class="btn" href="#news">Скоро</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Что в игре</h2>
+      <p class="sub">Игра растёт: новые вейпы, вкусы и функции приходят с обновлениями.</p>
+      <div class="feat">
+        <div class="glass"><i>💨</i><b>3D-вейпы и вкусы</b><p>Выбирай устройство и жидкость, меняй ватты и держи затяжку.</p></div>
+        <div class="glass"><i>👥</i><b>Друзья по ID</b><p>Добавляй игроков по номеру и пиши им личные сообщения.</p></div>
+        <div class="glass"><i>🏰</i><b>Кланы</b><p>Свои ранги и права, описание и закреп в чате, передача лидерства.</p></div>
+        <div class="glass"><i>🖼</i><b>Профиль</b><p>Рамка аватара, титул и любимый вкус на виду у друзей.</p></div>
+        <div class="glass"><i>🎁</i><b>Сезонный пропуск</b><p>Ежедневные уровни с наградами и месячный пропуск по опыту.</p></div>
+        <div class="glass"><i>💬</i><b>Чат</b><p>Общение с друзьями и в клане прямо в игре.</p></div>
+      </div>
+    </section>
+
+    <section id="shots">
+      <h2>Скриншоты</h2>
+      <p class="sub">Так выглядит игра.</p>
+      <div class="shots">
+        <div class="glass shot">Скриншот 1<img src="screens/1.jpg" alt="Vaper 3D — главный экран" loading="lazy" onerror="this.remove()"></div>
+        <div class="glass shot">Скриншот 2<img src="screens/2.jpg" alt="Vaper 3D — кланы" loading="lazy" onerror="this.remove()"></div>
+        <div class="glass shot">Скриншот 3<img src="screens/3.jpg" alt="Vaper 3D — профиль" loading="lazy" onerror="this.remove()"></div>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2>Обновления</h2>
+      <div class="glass log" style="margin-top:20px">
+        <div>
+          <h3>1.0.0<span class="d">20.12.2026</span></h3>
+          <ul>
+            <li>Первый релиз с собственным установщиком</li>
+            <li>Друзья по ID, личные сообщения и чат</li>
+            <li>Кланы: ранги, права, закреп, передача лидерства</li>
+            <li>Профиль с рамкой, титулом и любимым вкусом</li>
+            <li>Сезонный пропуск с ежедневными наградами</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Как установить</h2>
+      <ol class="glass steps" style="margin-top:20px">
+        <li><span>Скачай <b>Nar1o-Setup-1.0.0.exe</b> и запусти его.</span></li>
+        <li><span>Если Windows показывает синее окно, нажми «Подробнее», потом «Выполнить в любом случае».</span></li>
+        <li><span>Выбери «Быстро» или настрой папку и ярлыки, нажми «Далее».</span></li>
+        <li><span>Дождись конца установки и нажми «Запустить».</span></li>
+      </ol>
+    </section>
+
+    <section id="faq">
+      <h2>Вопросы и ответы</h2>
+      <div class="faq" style="margin-top:20px">
+        <details class="glass"><summary>Игра бесплатная?</summary><p>Да, скачать и играть можно бесплатно.</p></details>
+        <details class="glass"><summary>Почему Windows ругается на установщик?</summary><p>У файла нет платной цифровой подписи, поэтому Windows показывает предупреждение. Нажми «Подробнее» → «Выполнить в любом случае».</p></details>
+        <details class="glass"><summary>Нужен ли интернет?</summary><p>Для друзей, кланов и чата нужен. Сама игра запускается и без него.</p></details>
+        <details class="glass"><summary>Как удалить игру?</summary><p>«Параметры» → «Приложения» → Vaper 3D → «Удалить». Папка и ярлыки удалятся.</p></details>
+        <details class="glass"><summary>Почему игра только для 18+?</summary><p>Тема игры связана с вейпами, поэтому играть могут только совершеннолетние.</p></details>
+      </div>
+    </section>
+
+    <section id="community">
+      <h2>Сообщество</h2>
+      <p class="sub">Нашёл баг или есть идея для игры? Напиши автору.</p>
+      <div class="comm">
+        <a class="pill" href="#">💬 Telegram</a>
+        <a class="pill" href="#">🎧 Discord</a>
+        <a class="pill" href="#">✉️ Почта</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Vaper 3D · by Nar1o1337 · 2026</span>
+    <span>Игра только для 18+</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hold=document.getElementById('hold'),puffs=document.getElementById('puffs'),
+      cnt=document.getElementById('cnt'),n=0,timer=null;
+  function puff(){
+    var p=document.createElement('i');p.className='puff';
+    p.style.setProperty('--dx',(Math.random()*120-60)+'px');
+    p.style.setProperty('--s',(2+Math.random()*2.2).toFixed(2));
+    puffs.appendChild(p);
+    setTimeout(function(){p.remove()},3300);
+  }
+  function start(e){e.preventDefault();if(timer)return;hold.classList.add('on');n++;cnt.textContent='затяжек: '+n;puff();timer=setInterval(puff,180)}
+  function stop(){hold.classList.remove('on');clearInterval(timer);timer=null}
+  hold.addEventListener('pointerdown',start);
+  ['pointerup','pointerleave','pointercancel','blur'].forEach(function(t){hold.addEventListener(t,stop)});
+  hold.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='Enter')start(e)});
+  hold.addEventListener('keyup',stop);
+})();
+</script>
+</body>
+</html>
